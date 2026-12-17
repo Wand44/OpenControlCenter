@@ -30,7 +30,8 @@
 
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsRefreshDesc, Mode=OneWay}"
-                    Header="{x:Bind Loc.ToolsRefreshRate, Mode=OneWay}">
+                    Header="{x:Bind Loc.ToolsRefreshRate, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.RefreshRateSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE7F4;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -49,7 +50,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsGpuMuxDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsGpuMuxTitle, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.GpuMuxSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.GpuMuxSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.GpuMuxSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE7F1;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -94,7 +96,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsSwapWinFnDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsSwapWinFn, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.SwapWinFnSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.SwapWinFnSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.SwapWinFnSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE8AB;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -154,7 +157,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsWolDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsWol, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.WakeOnLanSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.WakeOnLanSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.WakeOnLanSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(ViewModel.WakeOnLanSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />
@@ -166,7 +170,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsEthLedDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsEthLed, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.EthernetLedSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.EthernetLedSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.EthernetLedSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(ViewModel.EthernetLedSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />
@@ -178,7 +183,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsUsbResetDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsUsbReset, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.UsbResetSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.UsbResetSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.UsbResetSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(ViewModel.UsbResetSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />

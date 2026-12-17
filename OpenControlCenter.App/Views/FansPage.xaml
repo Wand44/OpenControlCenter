@@ -41,30 +41,36 @@
                             <controls:SegmentedItem
                                 Padding="10,4"
                                 Content="{x:Bind Loc.FanAuto, Mode=OneWay}"
-                                IsEnabled="{x:Bind ViewModel.IsAutoSupported, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsAutoSupported, Mode=OneWay}"
+                                Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.IsAutoSupported), Mode=OneWay}" />
                             <controls:SegmentedItem
                                 Padding="10,4"
                                 Content="{x:Bind Loc.FanMax, Mode=OneWay}"
-                                IsEnabled="{x:Bind ViewModel.IsMaxSupported, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsMaxSupported, Mode=OneWay}"
+                                Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.IsMaxSupported), Mode=OneWay}" />
                             <controls:SegmentedItem
                                 Padding="10,4"
                                 Content="{x:Bind Loc.FanAntiDust, Mode=OneWay}"
-                                IsEnabled="{x:Bind ViewModel.IsAntiDustSupported, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsAntiDustSupported, Mode=OneWay}"
+                                Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.IsAntiDustSupported), Mode=OneWay}" />
                             <controls:SegmentedItem
                                 Padding="10,4"
                                 Content="{x:Bind Loc.FanMaxQ, Mode=OneWay}"
-                                IsEnabled="{x:Bind ViewModel.IsMaxQSupported, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsMaxQSupported, Mode=OneWay}"
+                                Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.IsMaxQSupported), Mode=OneWay}" />
                             <controls:SegmentedItem
                                 Padding="10,4"
                                 Content="{x:Bind Loc.FanCustom, Mode=OneWay}"
-                                IsEnabled="{x:Bind ViewModel.IsCustomSupported, Mode=OneWay}" />
+                                IsEnabled="{x:Bind ViewModel.IsCustomSupported, Mode=OneWay}"
+                                Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.IsCustomSupported), Mode=OneWay}" />
                         </controls:Segmented>
                     </StackPanel>
                 </Border>
 
                 <controls:SettingsCard
                     Description="{x:Bind Loc.FanOffsetDesc, Mode=OneWay}"
-                    Header="{x:Bind Loc.FanOffsetTitle, Mode=OneWay}">
+                    Header="{x:Bind Loc.FanOffsetTitle, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.OffsetSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE9E9;" />
                     </controls:SettingsCard.HeaderIcon>

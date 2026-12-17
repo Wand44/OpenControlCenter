@@ -13,6 +13,9 @@ public static class Ui
 
     public static Visibility NotVis(bool value) => value ? Visibility.Collapsed : Visibility.Visible;
 
+    public static Visibility ShowOption(bool hideUnsupported, bool supported) =>
+        (hideUnsupported && !supported) ? Visibility.Collapsed : Visibility.Visible;
+
     public static bool Not(bool value) => !value;
 
     public static double DisabledOpacity(bool disabled) => disabled ? 0.45 : 1.0;

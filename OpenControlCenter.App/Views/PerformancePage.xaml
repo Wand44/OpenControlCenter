@@ -48,7 +48,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.PerfDeepSleepDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.PerfDeepSleep, Mode=OneWay}"
-                    IsEnabled="{x:Bind PowerView.EnergyStarSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind PowerView.EnergyStarSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(PowerView.HideUnsupportedOptions, PowerView.EnergyStarSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE708;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -69,7 +70,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.PerfPcieAspmDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.PerfPcieAspm, Mode=OneWay}"
-                    IsEnabled="{x:Bind PowerView.DynamicTuningSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind PowerView.DynamicTuningSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(PowerView.HideUnsupportedOptions, PowerView.DynamicTuningSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE950;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -95,7 +97,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind SystemView.CpuModel, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsCpuPowerTitle, Mode=OneWay}"
-                    IsEnabled="{x:Bind SystemView.CpuPowerSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind SystemView.CpuPowerSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(SystemView.HideUnsupportedOptions, SystemView.CpuPowerSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE950;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -118,7 +121,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind SystemView.GpuModel, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsGpuPowerTitle, Mode=OneWay}"
-                    IsEnabled="{x:Bind SystemView.NvidiaPresent, Mode=OneWay}">
+                    IsEnabled="{x:Bind SystemView.NvidiaPresent, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(SystemView.HideUnsupportedOptions, SystemView.NvidiaPresent), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE9F5;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -141,7 +145,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsCpuMultiplierOcDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsCpuMultiplierOc, Mode=OneWay}"
-                    IsEnabled="{x:Bind SystemView.CpuOcSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind SystemView.CpuOcSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(SystemView.HideUnsupportedOptions, SystemView.CpuOcSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(SystemView.CpuOcSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />
@@ -158,7 +163,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsAllModeGpuOcDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsAllModeGpuOc, Mode=OneWay}"
-                    IsEnabled="{x:Bind SystemView.GpuOcAllModesSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind SystemView.GpuOcAllModesSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(SystemView.HideUnsupportedOptions, SystemView.GpuOcAllModesSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(SystemView.GpuOcAllModesSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />
@@ -175,7 +181,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.ToolsXmpDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.ToolsXmp, Mode=OneWay}"
-                    IsEnabled="{x:Bind SystemView.XmpSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind SystemView.XmpSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(SystemView.HideUnsupportedOptions, SystemView.XmpSupported), Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <Border Style="{StaticResource StatusBadgeBorderStyle}" Visibility="{x:Bind h:Ui.NotVis(SystemView.XmpSupported), Mode=OneWay}">
                             <TextBlock Style="{StaticResource CaptionMutedStyle}" Text="{x:Bind Loc.CommonNotSupported, Mode=OneWay}" />

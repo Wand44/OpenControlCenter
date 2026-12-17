@@ -72,6 +72,13 @@
                     </controls:SettingsCard.HeaderIcon>
                     <ToggleSwitch IsOn="{x:Bind ViewModel.StartWithWindows, Mode=TwoWay}" />
                 </controls:SettingsCard>
+
+                <controls:SettingsCard Description="{x:Bind Loc.SettingsHideUnsupportedDesc, Mode=OneWay}" Header="{x:Bind Loc.SettingsHideUnsupported, Mode=OneWay}">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE7B3;" />
+                    </controls:SettingsCard.HeaderIcon>
+                    <ToggleSwitch IsOn="{x:Bind ViewModel.HideUnsupportedOptions, Mode=TwoWay}" />
+                </controls:SettingsCard>
             </StackPanel>
 
             <!--  AcpiBridge Driver Security & Factory Reset  -->

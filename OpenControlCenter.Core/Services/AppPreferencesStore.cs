@@ -38,6 +38,16 @@ namespace OpenControlCenter.Services
         public static void SetUseFahrenheit(bool useFahrenheit) =>
             WriteInt("UseFahrenheit", useFahrenheit ? 1 : 0);
 
+        public static bool GetHideUnsupportedOptions() => ReadInt("HideUnsupportedOptions", 0) != 0;
+
+        public static void SetHideUnsupportedOptions(bool value)
+        {
+            WriteInt("HideUnsupportedOptions", value ? 1 : 0);
+            HideUnsupportedOptionsChanged?.Invoke();
+        }
+
+        public static event Action? HideUnsupportedOptionsChanged;
+
         public static int GetKeyboardLayoutPreset() => ReadInt("KeyboardLayoutPreset", 0);
 
         public static void SetKeyboardLayoutPreset(int preset) =>

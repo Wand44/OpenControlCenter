@@ -97,6 +97,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
     [ObservableProperty] public partial bool UseFahrenheit { get; set; }
     [ObservableProperty] public partial bool ShowOsd { get; set; } = true;
     [ObservableProperty] public partial bool StartWithWindows { get; set; }
+    [ObservableProperty] public partial bool HideUnsupportedOptions { get; set; }
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanUninstallDriver))]
@@ -136,6 +137,7 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
             SelectedThemeIndex = (int)_themeService.Current;
             UseFahrenheit = !_options.Simulate && AppPreferencesStore.GetUseFahrenheit();
             ShowOsd = _options.Simulate || OsdOverlay.IsEnabled;
+            HideUnsupportedOptions = !_options.Simulate && AppPreferencesStore.GetHideUnsupportedOptions();
 
             int langIdx = -1;
             for (int i = 0; i < Languages.Count; i++)
@@ -356,6 +358,16 @@ public sealed partial class SettingsViewModel : ObservableObject, IDisposable
         }
 
         _hardware.SetRunAtStartup(value);
+    }
+
+    partial void OnHideUnsupportedOptionsChanged(bool value)
+    {
+        if (_loading || _options.Simulate)
+        {
+            return;
+        }
+
+        AppPreferencesStore.SetHideUnsupportedOptions(value);
     }
 
     [RelayCommand]

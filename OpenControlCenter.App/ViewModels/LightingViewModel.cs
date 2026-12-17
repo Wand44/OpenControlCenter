@@ -26,6 +26,10 @@ public sealed record KeyboardEffectItem(
 /// <summary>Backlight brightness, static 1/3-zone/per-key colors, Hardware &amp; Software animations, chassis LEDs, and sleep timer.</summary>
 public sealed partial class LightingViewModel : ObservableObject, IDisposable
 {
+
+    [ObservableProperty] public partial bool HideUnsupportedOptions { get; set; } = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void SyncHideUnsupportedOptions() => HideUnsupportedOptions = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void HandleHideUnsupportedOptionsChanged() => _dispatcher.TryEnqueue(() => { if (!_disposed) SyncHideUnsupportedOptions(); });
     private static readonly Dictionary<string, string> KeyboardTypeKeyMap = new(StringComparer.OrdinalIgnoreCase)
     {
         ["Single-Color White (5-Level)"] = "KbTypeWhite5",
@@ -59,6 +63,7 @@ public sealed partial class LightingViewModel : ObservableObject, IDisposable
 
     public LightingViewModel(IClevoHardwareService hardware, LocService loc, DispatcherQueue dispatcher)
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged += HandleHideUnsupportedOptionsChanged;
         _hardware = hardware;
         _loc = loc;
         _dispatcher = dispatcher;
@@ -82,6 +87,7 @@ public sealed partial class LightingViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged -= HandleHideUnsupportedOptionsChanged;
         if (_disposed)
         {
             return;

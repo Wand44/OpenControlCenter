@@ -230,6 +230,9 @@ public sealed partial class LocService
     public string SettingsTempUnitDesc => this["SettingsTempUnitDesc"];
     public string SettingsStartWithWindows => this["SettingsStartWithWindows"];
     public string SettingsStartWithWindowsDesc => this["SettingsStartWithWindowsDesc"];
+
+    public string SettingsHideUnsupported => this["SettingsHideUnsupported"];
+    public string SettingsHideUnsupportedDesc => this["SettingsHideUnsupportedDesc"];
     public string SettingsLanguageHeader => this["SettingsLanguageHeader"];
     public string SettingsAppLanguage => this["SettingsAppLanguage"];
     public string SettingsAppLanguageDesc => this["SettingsAppLanguageDesc"];

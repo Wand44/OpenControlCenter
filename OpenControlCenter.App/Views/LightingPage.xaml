@@ -433,7 +433,7 @@
 
             <!--  Chassis / Auxiliary Lighting & Keyboard Sleep Timer  -->
             <StackPanel Spacing="{StaticResource CardStackSpacing}">
-                <controls:SettingsCard Header="{x:Bind Loc.KbLightBar, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.LightBarSupported, Mode=OneWay}">
+                <controls:SettingsCard Header="{x:Bind Loc.KbLightBar, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.LightBarSupported, Mode=OneWay}" Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.LightBarSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE781;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -445,7 +445,7 @@
                     </StackPanel>
                 </controls:SettingsCard>
 
-                <controls:SettingsCard Header="{x:Bind Loc.KbLogoLighting, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.LogoLedSupported, Mode=OneWay}">
+                <controls:SettingsCard Header="{x:Bind Loc.KbLogoLighting, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.LogoLedSupported, Mode=OneWay}" Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.LogoLedSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE734;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -457,7 +457,7 @@
                     </StackPanel>
                 </controls:SettingsCard>
 
-                <controls:SettingsCard Header="{x:Bind Loc.KbTouchpadLighting, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.TouchpadLedSupported, Mode=OneWay}">
+                <controls:SettingsCard Header="{x:Bind Loc.KbTouchpadLighting, Mode=OneWay}" IsEnabled="{x:Bind ViewModel.TouchpadLedSupported, Mode=OneWay}" Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.TouchpadLedSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE962;" />
                     </controls:SettingsCard.HeaderIcon>
@@ -472,7 +472,8 @@
                 <controls:SettingsCard
                     Description="{x:Bind Loc.KbBootEffectDesc, Mode=OneWay}"
                     Header="{x:Bind Loc.KbBootEffect, Mode=OneWay}"
-                    IsEnabled="{x:Bind ViewModel.BootEffectSupported, Mode=OneWay}">
+                    IsEnabled="{x:Bind ViewModel.BootEffectSupported, Mode=OneWay}"
+                    Visibility="{x:Bind h:Ui.ShowOption(ViewModel.HideUnsupportedOptions, ViewModel.BootEffectSupported), Mode=OneWay}">
                     <controls:SettingsCard.HeaderIcon>
                         <FontIcon Glyph="&#xE7E8;" />
                     </controls:SettingsCard.HeaderIcon>

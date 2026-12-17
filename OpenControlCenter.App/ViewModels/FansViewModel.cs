@@ -14,6 +14,10 @@ namespace OpenControlCenter.App.ViewModels;
 /// <summary>Fan monitoring, all 5 Clevo fan modes (unsupported kept disabled), offset, and dual 4-point curve editors.</summary>
 public sealed partial class FansViewModel : ObservableObject, IDisposable
 {
+
+    [ObservableProperty] public partial bool HideUnsupportedOptions { get; set; } = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void SyncHideUnsupportedOptions() => HideUnsupportedOptions = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void HandleHideUnsupportedOptionsChanged() => _dispatcher.TryEnqueue(() => { if (!_disposed) SyncHideUnsupportedOptions(); });
     private static readonly TimeSpan TelemetryPollInterval = TimeSpan.FromMilliseconds(150);
 
     private readonly IClevoHardwareService _hardware;
@@ -34,6 +38,7 @@ public sealed partial class FansViewModel : ObservableObject, IDisposable
 
     public FansViewModel(IClevoHardwareService hardware, LocService loc, DispatcherQueue dispatcher)
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged += HandleHideUnsupportedOptionsChanged;
         _hardware = hardware;
         _loc = loc;
         _dispatcher = dispatcher;
@@ -384,6 +389,7 @@ public sealed partial class FansViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged -= HandleHideUnsupportedOptionsChanged;
         if (_disposed)
         {
             return;

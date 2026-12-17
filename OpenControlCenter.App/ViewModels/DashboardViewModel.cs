@@ -25,6 +25,10 @@ public sealed partial class StorageDriveItem : ObservableObject
 /// <summary>Live CPU/GPU thermals, fan speeds, applied performance/cooling modes, and system resource bars.</summary>
 public sealed partial class DashboardViewModel : ObservableObject, IDisposable
 {
+
+    [ObservableProperty] public partial bool HideUnsupportedOptions { get; set; } = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void SyncHideUnsupportedOptions() => HideUnsupportedOptions = OpenControlCenter.Services.AppPreferencesStore.GetHideUnsupportedOptions();
+    private void HandleHideUnsupportedOptionsChanged() => _dispatcher.TryEnqueue(() => { if (!_disposed) SyncHideUnsupportedOptions(); });
     [StructLayout(LayoutKind.Sequential)]
     private struct FileTime
     {
@@ -101,6 +105,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
 
     public DashboardViewModel(IClevoHardwareService hardware, LocService loc, DispatcherQueue dispatcher)
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged += HandleHideUnsupportedOptionsChanged;
         _hardware = hardware;
         _loc = loc;
         _dispatcher = dispatcher;
@@ -832,6 +837,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        AppPreferencesStore.HideUnsupportedOptionsChanged -= HandleHideUnsupportedOptionsChanged;
         if (_disposed)
         {
             return;
