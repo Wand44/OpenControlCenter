@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using System.Linq;
 using System.Runtime.InteropServices;
 using OpenControlCenter.App.Helpers;
 using OpenControlCenter.App.Services;
@@ -507,6 +508,7 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
         if (_hardware.IsSimulated)
         {
             _hardware.SetPowerMode(mode);
+            ApplyRefreshRateForPowerMode(mode);
             RefreshTelemetry();
         }
         else
@@ -514,11 +516,29 @@ public sealed partial class DashboardViewModel : ObservableObject, IDisposable
             _ = Task.Run(() =>
             {
                 _hardware.SetPowerMode(mode);
+                ApplyRefreshRateForPowerMode(mode);
                 _dispatcher.TryEnqueue(() =>
                 {
                     if (_attached) RefreshTelemetry();
                 });
             });
+        }
+    }
+
+    private void ApplyRefreshRateForPowerMode(PowerMode.Mode mode)
+    {
+        try
+        {
+            var rates = _hardware.GetSystemControlSnapshot().AvailableRefreshRates;
+            if (rates == null || rates.Length == 0) return;
+            int target = mode == PowerMode.Mode.Powersaving
+                ? (rates.Contains(60) ? 60 : rates.Min())
+                : rates.Max();
+            _hardware.SetRefreshRate(target);
+        }
+        catch
+        {
+            // Refresh rate is a convenience; power mode was already applied.
         }
     }
 
